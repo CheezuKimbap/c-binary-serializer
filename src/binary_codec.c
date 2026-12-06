@@ -53,6 +53,5 @@ uint64_t deserialize_u64(const uint8_t buffer[8]){
         ((uint64_t)buffer[5] << 16) |
         ((uint64_t)buffer[6] << 8)  |
         (uint64_t)buffer[7];
-
 }
 
