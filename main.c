@@ -22,5 +22,6 @@ int main(void)
     assert(writer.offset == 0);
 
 
+
     return 0;
 }

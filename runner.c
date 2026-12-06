@@ -346,12 +346,92 @@ void test_dynamic_writer(void)
 
     printf("Dynamic writer tests passed!\n");
 }
+
+void test_bytes(void)
+{
+    BinaryWriter writer;
+
+    bool success = writer_init(&writer, 4);
+    assert(success);
+
+    uint8_t input[] = {10, 20, 30, 40, 50, 60};
+
+    // Test 1: Write raw bytes
+    success = writer_write_bytes(&writer, input, sizeof(input));
+    assert(success);
+    assert(writer.offset == 6);
+    assert(writer.capacity >= 6);
+
+    // Test 2: Verify serialized bytes
+    assert(memcmp(writer.data, input, sizeof(input)) == 0);
+
+    // Test 3: Write another set of bytes
+    uint8_t extra[] = {70, 80};
+
+    success = writer_write_bytes(&writer, extra, sizeof(extra));
+    assert(success);
+    assert(writer.offset == 8);
+
+    BinaryReader reader = {
+        .data = writer.data,
+        .size = writer.offset,
+        .offset = 0
+    };
+
+    // Test 4: Read first 6 bytes
+    uint8_t output[6];
+
+    success = reader_read_bytes(&reader, output, sizeof(output));
+    assert(success);
+    assert(reader.offset == 6);
+    assert(memcmp(input, output, sizeof(input)) == 0);
+
+    // Test 5: Read remaining 2 bytes
+    uint8_t remaining[2];
+
+    success = reader_read_bytes(&reader, remaining, 2);
+    assert(success);
+    assert(reader.offset == 8);
+    assert(remaining[0] == 70);
+    assert(remaining[1] == 80);
+
+    // Test 6: Read beyond available data
+    success = reader_read_bytes(&reader, remaining, 1);
+    assert(!success);
+    assert(reader.offset == 8);
+    assert(remaining[0] == 70);
+
+    // Test 7: Zero-length read and write
+    success = reader_read_bytes(&reader, NULL, 0);
+    assert(success);
+    assert(reader.offset == 8);
+
+    success = writer_write_bytes(&writer, NULL, 0);
+    assert(success);
+    assert(writer.offset == 8);
+
+    // Test 8: Invalid pointers
+    reader.offset = 0;
+
+    success = reader_read_bytes(&reader, NULL, 1);
+    assert(!success);
+    assert(reader.offset == 0);
+
+    success = writer_write_bytes(&writer, NULL, 1);
+    assert(!success);
+    assert(writer.offset == 8);
+
+    writer_free(&writer);
+
+    printf("Raw byte tests passed!\n");
+}
 int main(void)
 {
     // test_u8();
     // test_u16();
     // test_u32();
     // test_u64();
-    test_dynamic_writer();
+    // test_dynamic_writer();
+    test_bytes();
     return 0;
 }

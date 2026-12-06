@@ -1,5 +1,7 @@
 #include "binary_writer.h"
 #include "binary_codec.h"
+#include <stdio.h>
+#include <string.h>
 
 static bool writer_has_space(const BinaryWriter *writer, size_t required)
 {
@@ -127,4 +129,29 @@ bool writer_write_u64(BinaryWriter *writer, uint64_t value)
     return true;
 }
 
+bool writer_write_bytes(BinaryWriter *writer, const uint8_t *data, size_t length)
+{
+    if(length == 0 ){
+        return true;
+    }
+    if(writer == NULL){
+        return false;
+    }
+
+    if(data == NULL){
+        return false;
+    }
+
+
+    if (!writer_reserve(writer, length))
+    {
+        return false;
+    }
+
+
+    memcpy(writer->data + writer->offset, data, length);
+    writer->offset += length;
+
+    return true;
+}
 

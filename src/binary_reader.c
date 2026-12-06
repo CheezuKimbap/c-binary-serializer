@@ -46,7 +46,8 @@ bool reader_read_u32(BinaryReader *reader, uint32_t *value){
 }
 
 
-bool reader_read_u64(BinaryReader *reader, uint64_t *value){
+bool reader_read_u64(BinaryReader *reader, uint64_t *value)
+{
     if (!reader_has_data(reader, 8))
     {
         return false;
@@ -57,4 +58,27 @@ bool reader_read_u64(BinaryReader *reader, uint64_t *value){
     return true;
 }
 
+bool reader_read_bytes(BinaryReader *reader, uint8_t *output, size_t length)
+{
+    if(reader == NULL ){
+        return false;
+    }
+    if(length == 0){
+        return true;
+    }
 
+    if(output == NULL){
+        return false;
+    }
+
+    if (!reader_has_data(reader, length))
+    {
+        return false;
+    }
+
+    memcpy(output, reader->data + reader->offset, length);
+
+    reader->offset += length;
+    return true;
+
+}
