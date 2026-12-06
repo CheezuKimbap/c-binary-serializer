@@ -1,0 +1,20 @@
+#ifndef BINARY_WRITER_H
+#define BINARY_WRITER_H
+
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdint.h>
+#include <inttypes.h>
+
+typedef struct {
+    uint8_t *data;
+    size_t capacity;
+    size_t offset;
+} BinaryWriter;
+
+bool writer_write_u8(BinaryWriter *writer, uint8_t value);
+bool writer_write_u16(BinaryWriter *writer, uint16_t value);
+bool writer_write_u32(BinaryWriter *writer, uint32_t value);
+bool writer_write_u64(BinaryWriter *writer, uint64_t value);
+
+#endif
