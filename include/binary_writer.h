@@ -22,5 +22,4 @@ bool writer_write_u32(BinaryWriter *writer, uint32_t value);
 bool writer_write_u64(BinaryWriter *writer, uint64_t value);
 
 bool writer_write_bytes(BinaryWriter *writer, const uint8_t *data, size_t length);
-
 #endif

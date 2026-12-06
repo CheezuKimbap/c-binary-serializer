@@ -20,4 +20,6 @@ bool reader_read_u32(BinaryReader *reader, uint32_t *value);
 bool reader_read_u64(BinaryReader *reader, uint64_t *value);
 
 bool reader_read_bytes(BinaryReader *reader,uint8_t *output,size_t length);
+
+bool reader_read_string(BinaryReader *reader, char *output, size_t capacity);
 #endif
